@@ -6,6 +6,7 @@
 Writes, next to this script:
   <person>_signature.html               raw HTML (for Spark and other clients that take HTML)
   <person>_gmail_signature_setup.html   page to send the person: Copy button + Gmail/iPhone steps
+  hello_signature.html (+ setup page)   shared inboxes listed in SHARED, e.g. hello@nutrics.ca
   sales_signature.html                  shared sales-inbox signature
   sales_gmail_signature_setup.html      fill-in page for anyone on the sales team
 
@@ -51,6 +52,10 @@ if PRIVATE.exists():
     for person in PEOPLE:
         person.update(overrides.get(person["slug"], {}))
 SALES = dict(name="Nutrics Sales Team", title="", phone="", email="sales@nutrics.ca")
+# Shared inboxes: no photo, fixed details, a setup page with a Copy button.
+SHARED = [
+    dict(slug="hello", name="Nutrics Team", title="", phone="", email="hello@nutrics.ca"),
+]
 
 
 # ── Signature pieces. Tokens ({name} ...) are filled by Python, and by the sales page's JS. ──
@@ -225,8 +230,8 @@ COPY_CARD = """
   </div>"""
 
 
-def person_page(sig):
-    body = COPY_CARD.format(n=1, sig=sig) + steps(2, has_photo=True)
+def person_page(sig, has_photo=True):
+    body = COPY_CARD.format(n=1, sig=sig) + steps(2, has_photo=has_photo)
     return page("Gmail Signature Setup", "Your Nutrics email signature",
                 "Copy it below, then paste it into Gmail. It takes about two minutes.", body, COPY_JS)
 
@@ -281,6 +286,12 @@ def main():
         (HERE / f"{p['slug']}_signature.html").write_text(raw_file(sig))
         (HERE / f"{p['slug']}_gmail_signature_setup.html").write_text(person_page(sig))
         print("wrote", p["slug"])
+    for box in SHARED:
+        details = {k: v for k, v in box.items() if k != "slug"}
+        sig = signature(**details)
+        (HERE / f"{box['slug']}_signature.html").write_text(raw_file(sig))
+        (HERE / f"{box['slug']}_gmail_signature_setup.html").write_text(person_page(sig, has_photo=False))
+        print("wrote", box["slug"])
     (HERE / "sales_signature.html").write_text(raw_file(signature(**SALES)))
     (HERE / "sales_gmail_signature_setup.html").write_text(sales_page())
     print("wrote sales")
