@@ -36,6 +36,7 @@ CREAM = "#f1ebde"
 SERIF = "Georgia,'Times New Roman',serif"
 SANS = "'Source Sans Pro','Source Sans 3','Segoe UI',Helvetica,Arial,sans-serif"
 LOGO = RAW + "nutrics_logo_wordmark.png"  # 288x60, shown at 144x30
+BADGE = RAW + "nutrics_logomark_badge.png"  # secondary logo in the orange ring, for inboxes without a person
 
 PEOPLE = [
     # slug, name, title, phone, email. Leave phone/email empty to drop the row.
@@ -52,7 +53,7 @@ if PRIVATE.exists():
     for person in PEOPLE:
         person.update(overrides.get(person["slug"], {}))
 SALES = dict(name="Nutrics Sales Team", title="", phone="", email="sales@nutrics.ca")
-# Shared inboxes: no photo, fixed details, a setup page with a Copy button.
+# Shared inboxes: the logo badge in the photo spot, fixed details, a setup page with a Copy button.
 SHARED = [
     dict(slug="hello", name="Nutrics Team", title="", phone="", email="hello@nutrics.ca"),
 ]
@@ -237,7 +238,7 @@ def person_page(sig, has_photo=True):
 
 
 def sales_page():
-    pieces = dict(shell=SHELL, title=TITLE, contact=CONTACT)
+    pieces = dict(shell=SHELL, photo=PHOTO, title=TITLE, contact=CONTACT, badge=BADGE)
     defaults = {k: html.escape(v) for k, v in SALES.items()}
     fields = f"""
   <div class="card">
@@ -263,7 +264,7 @@ def sales_page():
     const digits = phone.replace(/\\D/g, '');
     const tel = 'tel:' + (digits.length === 10 ? '+1' + digits : '+' + digits);
     document.getElementById('signature').innerHTML = fill(T.shell, {
-      photo: '',
+      photo: fill(T.photo, { src: T.badge, alt: esc(name) }),
       name: esc(name),
       name_gap: title ? '2px' : '10px',
       title: title ? fill(T.title, { title: esc(title.toUpperCase()) }) : '',
@@ -288,11 +289,11 @@ def main():
         print("wrote", p["slug"])
     for box in SHARED:
         details = {k: v for k, v in box.items() if k != "slug"}
-        sig = signature(**details)
+        sig = signature(**details, photo=BADGE)
         (HERE / f"{box['slug']}_signature.html").write_text(raw_file(sig))
         (HERE / f"{box['slug']}_gmail_signature_setup.html").write_text(person_page(sig, has_photo=False))
         print("wrote", box["slug"])
-    (HERE / "sales_signature.html").write_text(raw_file(signature(**SALES)))
+    (HERE / "sales_signature.html").write_text(raw_file(signature(**SALES, photo=BADGE)))
     (HERE / "sales_gmail_signature_setup.html").write_text(sales_page())
     print("wrote sales")
 
