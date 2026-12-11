@@ -1,1 +1,8 @@
 .DS_Store
+
+# Personal phone numbers: kept local, never pushed to this public repo
+people.private.json
+amrit_signature.html
+amrit_gmail_signature_setup.html
+jugal_signature.html
+jugal_gmail_signature_setup.html

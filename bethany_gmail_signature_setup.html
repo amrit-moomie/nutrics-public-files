@@ -4,46 +4,56 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gmail Signature Setup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#17130f; --ink2:#4a453e; --muted:#7a7268; --coral:#ff5a36; --paper:#faf6f1; --card:#ffffff; --line:#e8e1d7; }
+  :root { --navy:#234054; --orange:#de6f0c; --cream:#f1ebde; --ink2:#3c4f60; --muted:#5f6b74; --card:#ffffff; --line:#e2d9c6; }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--paper); color:var(--ink); font-family:'Segoe UI',Helvetica,Arial,sans-serif; line-height:1.55; }
+  body { margin:0; background:var(--cream); color:var(--navy); font-family:'Source Sans 3','Segoe UI',Helvetica,Arial,sans-serif; font-size:17px; line-height:1.55; }
   main { max-width:720px; margin:0 auto; padding:40px 16px 64px; }
-  h1 { font-size:28px; margin:0 0 6px; }
+  .brand { display:block; width:144px; height:auto; margin-bottom:28px; }
+  h1 { font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:34px; line-height:1.15; margin:0 0 8px; }
+  h2 { font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:22px; margin:0 0 14px; }
   .sub { color:var(--muted); margin:0 0 28px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:24px; margin-bottom:28px; }
-  .label { font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:0 0 14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:24px; margin-bottom:24px; }
+  .label { font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--orange); margin:0 0 14px; }
+  .fields { display:grid; grid-template-columns:1fr 1fr; gap:14px 16px; }
+  .fields label { display:block; font-size:15px; font-weight:600; color:var(--ink2); }
+  .fields input { display:block; width:100%; margin-top:6px; font:inherit; font-weight:400; color:var(--navy); padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  .fields input:focus { outline:2px solid var(--orange); outline-offset:-1px; }
+  .hint { font-weight:400; color:var(--muted); }
   #signature { padding:12px 0; overflow-x:auto; }
-  button { font:inherit; font-weight:600; background:var(--coral); color:#fff; border:0; border-radius:8px; padding:12px 20px; cursor:pointer; margin-top:16px; }
-  button:hover { filter:brightness(.95); }
-  #status { margin-left:12px; color:#1f7a3a; font-weight:600; }
+  button { font:inherit; font-weight:700; background:var(--navy); color:#fff; border:0; border-radius:8px; padding:12px 22px; cursor:pointer; margin-top:16px; }
+  button:hover { background:#1a3244; }
+  #status { margin-left:12px; color:#1f6b3a; font-weight:600; }
   ol { padding-left:22px; margin:0; }
   ol li { margin-bottom:12px; }
-  b { color:var(--ink); }
-  .tip { border-left:3px solid var(--coral); padding:4px 0 4px 14px; color:var(--ink2); margin:0 0 12px; }
-  h2 { font-size:18px; margin:0 0 14px; }
+  b { color:var(--navy); }
+  .tip { border-left:3px solid var(--orange); padding:4px 0 4px 14px; color:var(--ink2); margin:0 0 12px; }
+  @media (max-width:560px) { .fields { grid-template-columns:1fr; } h1 { font-size:28px; } }
 </style>
 </head>
 <body>
 <main>
+  <img class="brand" src="https://raw.githubusercontent.com/amrit-moomie/nutrics-public-files/main/nutrics_logo_wordmark.png" alt="Nutrics" width="144" height="30">
   <h1>Your Nutrics email signature</h1>
   <p class="sub">Copy it below, then paste it into Gmail. It takes about two minutes.</p>
 
   <div class="card">
     <p class="label">Step 1 · Copy your signature</p>
-    <div id="signature"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse; font-family:'Inter','Segoe UI',Helvetica,Arial,sans-serif; max-width:520px;"><tbody><tr><td valign="middle" style="padding-right:14px;"><img src="https://raw.githubusercontent.com/amrit-moomie/nutrics-public-files/main/bethany_headshot_round.png" alt="Bethany Santos" width="64" height="64" style="display:block; width:64px; height:64px; border:none;"></td><td valign="middle" style="padding-right:16px; border-right:2px solid #ff5a36;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tbody><tr><td style="padding-bottom:2px;"><span style="font-size:17px; font-weight:700; color:#17130f; letter-spacing:0.1px;">Bethany Santos</span></td></tr><tr><td style="padding-bottom:10px;"><span style="font-size:12px; font-weight:600; color:#ff5a36; text-transform:uppercase; letter-spacing:0.6px;">BRAND AMBASSADOR, NUTRICS</span></td></tr><tr><td style="padding-bottom:3px; font-size:13px; color:#4a453e; line-height:1.5;"><a href="mailto:bethany@nutrics.ca" style="color:#4a453e; text-decoration:none;">bethany@nutrics.ca</a></td></tr><tr><td style="font-size:13px; line-height:1.5;"><a href="https://www.nutrics.ca" style="color:#ff5a36; text-decoration:none; font-weight:600;">www.nutrics.ca</a></td></tr></tbody></table></td><td valign="middle" style="padding-left:16px;"><img src="https://raw.githubusercontent.com/amrit-moomie/nutrics-public-files/main/white_logo_color_background_Lite.jpg" alt="Nutrics" width="80" style="display:block; width:80px; height:auto; border:none;"></td></tr></tbody></table></div>
+    <div id="signature"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse; font-family:'Source Sans Pro','Source Sans 3','Segoe UI',Helvetica,Arial,sans-serif; max-width:520px;"><tbody><tr><td valign="middle" style="padding-right:14px;"><img src="https://raw.githubusercontent.com/amrit-moomie/nutrics-public-files/main/bethany_headshot_brand.png" alt="Bethany Santos" width="64" height="64" style="display:block; width:64px; height:64px; border:none;"></td><td valign="middle" style="padding-right:16px; border-right:2px solid #de6f0c;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tbody><tr><td style="padding-bottom:2px;"><span style="font-family:Georgia,'Times New Roman',serif; font-size:19px; font-weight:400; color:#234054; letter-spacing:0.1px;">Bethany Santos</span></td></tr><tr><td style="padding-bottom:10px;"><span style="font-size:12px; font-weight:700; color:#de6f0c; letter-spacing:0.6px;">BRAND AMBASSADOR, NUTRICS</span></td></tr><tr><td style="padding-bottom:3px; font-size:13px; color:#234054; line-height:1.5;"><a href="mailto:bethany@nutrics.ca" style="color:#234054; text-decoration:none;">bethany@nutrics.ca</a></td></tr><tr><td style="font-size:13px; line-height:1.5;"><a href="https://www.nutrics.ca" style="color:#de6f0c; text-decoration:none; font-weight:700;">www.nutrics.ca</a></td></tr></tbody></table></td><td valign="middle" style="padding-left:16px;"><img src="https://raw.githubusercontent.com/amrit-moomie/nutrics-public-files/main/nutrics_logo_wordmark.png" alt="Nutrics" width="144" height="30" style="display:block; width:144px; height:30px; border:none;"></td></tr></tbody></table></div>
     <button id="copyBtn" type="button">Copy signature</button><span id="status" role="status"></span>
     <p class="sub" style="margin:14px 0 0;">If the button doesn't work, drag your mouse across the whole signature above to select it, then press <b>Cmd + C</b> (Mac) or <b>Ctrl + C</b> (Windows).</p>
   </div>
-
   <div class="card">
     <p class="label">Step 2 · Paste it into Gmail (on a computer)</p>
     <ol>
-      <li>Open <b>Gmail</b> in Chrome and sign in to <b>bethany@nutrics.ca</b>.</li>
+      <li>Open <b>Gmail</b> in Chrome and sign in to your <b>nutrics.ca</b> account.</li>
       <li>Click the <b>gear icon</b> (top right), then <b>See all settings</b>.</li>
       <li>Stay on the <b>General</b> tab and scroll down to <b>Signature</b>.</li>
-      <li>Click <b>+ Create new</b>, name it <b>Nutrics</b>, and click <b>Create</b>.</li>
-      <li>Click inside the big signature box and press <b>Cmd + V</b> (Mac) or <b>Ctrl + V</b> (Windows). Your photo, name and logo should appear.</li>
+      <li>If you already have a Nutrics signature, click it and delete everything in the box. Otherwise click <b>+ Create new</b>, name it <b>Nutrics</b>, and click <b>Create</b>.</li>
+      <li>Click inside the big signature box and press <b>Cmd + V</b> (Mac) or <b>Ctrl + V</b> (Windows). Your photo, name and the Nutrics logo should appear.</li>
       <li>Under <b>Signature defaults</b>, set both <b>For new emails use</b> and <b>On reply/forward use</b> to <b>Nutrics</b>.</li>
       <li>Scroll to the very bottom of the page and click <b>Save Changes</b>.</li>
     </ol>
@@ -53,11 +63,11 @@
     <p class="label">Using the iPhone Mail app too?</p>
     <p class="tip">Do Step 2 on a computer first. Then you can copy the signature from an email on your iPhone.</p>
     <ol>
-      <li>On your computer, send any email from Gmail to <b>bethany@nutrics.ca</b>. Your new signature is added automatically.</li>
-      <li>On your iPhone, open that email in the <b>Mail</b> app. Press and hold on your name, then drag the blue handles so the whole signature is selected, from the photo to the logo. Tap <b>Copy</b>.</li>
+      <li>On your computer, send any email from Gmail to yourself. Your new signature is added automatically.</li>
+      <li>On your iPhone, open that email in the <b>Mail</b> app. Press and hold on your name, then drag the blue handles so the whole signature is selected, up to the logo. Tap <b>Copy</b>.</li>
       <li>Open <b>Settings → Apps → Mail → Signature</b>. On older iPhones it's <b>Settings → Mail → Signature</b>.</li>
       <li>If you have more than one email account, tap <b>Per Account</b> and use the box under your nutrics.ca account.</li>
-      <li>Delete "Sent from my iPhone", then tap in the box and choose <b>Paste</b>.</li>
+      <li>Delete what's there, then tap in the box and choose <b>Paste</b>.</li>
       <li>If it pastes as plain text, <b>shake your iPhone straight away</b> and tap <b>Undo</b>. The photo, colours and logo come back.</li>
       <li>Go back. The signature saves automatically. Send yourself a test email to check it.</li>
     </ol>
@@ -66,35 +76,28 @@
 
   <div class="card">
     <h2>If something looks wrong</h2>
-    <p class="tip"><b>Only text pasted, no photo or logo:</b> use Chrome, and paste with a plain Cmd/Ctrl + V. Don't use "Paste and match style" or "Paste as plain text".</p>
-    <p class="tip"><b>The images show as broken boxes:</b> delete the signature, click Copy again on this page and paste again. The images load from the internet, so you need to be online.</p>
+    <p class="tip"><b>Only text pasted, no images:</b> use Chrome, and paste with a plain Cmd/Ctrl + V. Don't use "Paste and match style" or "Paste as plain text".</p>
+    <p class="tip"><b>Images show as broken boxes:</b> delete the signature, click Copy again on this page and paste again. The images load from the internet, so you need to be online.</p>
     <p class="tip"><b>Extra empty line above the signature:</b> click at the start of the box and press Delete once before saving.</p>
     <p class="tip" style="margin:0;"><b>Gmail phone app:</b> the app doesn't show this signature for emails sent from your phone. That's a Gmail limit. Use the iPhone Mail app steps above if you want it on your phone.</p>
   </div>
 </main>
 <script>
-  const btn = document.getElementById('copyBtn');
-  const status = document.getElementById('status');
   const sig = document.getElementById('signature');
-  function selectSig() {
-    const range = document.createRange();
-    range.selectNodeContents(sig);
-    const sel = window.getSelection();
-    sel.removeAllRanges();
-    sel.addRange(range);
-    return sel;
-  }
-  btn.addEventListener('click', async () => {
-    const html = sig.innerHTML;
-    const text = sig.innerText;
+  const status = document.getElementById('status');
+  document.getElementById('copyBtn').addEventListener('click', async () => {
     try {
       await navigator.clipboard.write([new ClipboardItem({
-        'text/html': new Blob([html], { type: 'text/html' }),
-        'text/plain': new Blob([text], { type: 'text/plain' })
+        'text/html': new Blob([sig.innerHTML], { type: 'text/html' }),
+        'text/plain': new Blob([sig.innerText], { type: 'text/plain' })
       })]);
       status.textContent = 'Copied! Now paste it into Gmail.';
     } catch (e) {
-      const sel = selectSig();
+      const range = document.createRange();
+      range.selectNodeContents(sig);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
       let ok = false;
       try { ok = document.execCommand('copy'); } catch (_) {}
       sel.removeAllRanges();
