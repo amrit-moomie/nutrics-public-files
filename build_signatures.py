@@ -35,8 +35,11 @@ ORANGE = "#de6f0c"
 CREAM = "#f1ebde"
 SERIF = "Georgia,'Times New Roman',serif"
 SANS = "'Source Sans Pro','Source Sans 3','Segoe UI',Helvetica,Arial,sans-serif"
-LOGO = RAW + "nutrics_logo_wordmark.png"  # wordmark only (no icon), 288x60 canvas, shown at 144x30
-LOGO_FULL = RAW + "nutrics_logo_full.png"   # icon + wordmark, for the setup pages' header
+# Logos are 288x60 canvases shown at 144x30. Already-pasted signatures point at these exact
+# names, so replace a file in place (same size) only when every signature using it should change.
+LOGO = RAW + "nutrics_logo_wordmark.png"     # icon + wordmark: the company logo on every signature
+LOGO_WORD = RAW + "nutrics_wordmark_only.png"  # wordmark without the icon: hello@ only (badge already shows it)
+LOGO_FULL = RAW + "nutrics_logo_full.png"    # icon + wordmark, for the setup pages' header
 BADGE = RAW + "nutrics_logomark_badge.png"  # secondary logo in the orange ring, for inboxes without a person
 
 PEOPLE = [
@@ -56,7 +59,7 @@ if PRIVATE.exists():
 SALES = dict(name="Nutrics Sales Team", title="", phone="", email="sales@nutrics.ca")
 # Shared inboxes: the logo badge in the photo spot, fixed details, a setup page with a Copy button.
 SHARED = [
-    dict(slug="hello", name="Nutrics Team", title="", phone="", email="hello@nutrics.ca"),
+    dict(slug="hello", name="Nutrics Team", title="", phone="", email="hello@nutrics.ca", logo=LOGO_WORD),
 ]
 
 
@@ -70,7 +73,7 @@ SHELL = (
     '{title}{phone}{email}'
     f'<tr><td style="font-size:13px; line-height:1.5;"><a href="https://www.nutrics.ca" style="color:{ORANGE}; text-decoration:none; font-weight:700;">www.nutrics.ca</a></td></tr>'
     '</tbody></table></td>'
-    f'<td valign="middle" style="padding-left:16px;"><img src="{LOGO}" alt="Nutrics" width="144" height="30" style="display:block; width:144px; height:30px; border:none;"></td>'
+    '<td valign="middle" style="padding-left:16px;"><img src="{logo}" alt="Nutrics" width="144" height="30" style="display:block; width:144px; height:30px; border:none;"></td>'
     '</tr></tbody></table>'
 )
 PHOTO = '<td valign="middle" style="padding-right:14px;"><img src="{src}" alt="{alt}" width="64" height="64" style="display:block; width:64px; height:64px; border:none;"></td>'
@@ -83,9 +86,10 @@ def tel(phone):
     return "tel:+1" + digits if len(digits) == 10 else "tel:+" + digits
 
 
-def signature(name, title="", phone="", email="", photo=""):
+def signature(name, title="", phone="", email="", photo="", logo=LOGO):
     e = html.escape
     return SHELL.format(
+        logo=logo,
         photo=PHOTO.format(src=photo, alt=e(name)) if photo else "",
         name=e(name),
         name_gap="2px" if title else "10px",
@@ -239,7 +243,7 @@ def person_page(sig, has_photo=True):
 
 
 def sales_page():
-    pieces = dict(shell=SHELL, photo=PHOTO, title=TITLE, contact=CONTACT, badge=BADGE)
+    pieces = dict(shell=SHELL, photo=PHOTO, title=TITLE, contact=CONTACT, badge=BADGE, logo=LOGO)
     defaults = {k: html.escape(v) for k, v in SALES.items()}
     fields = f"""
   <div class="card">
@@ -265,6 +269,7 @@ def sales_page():
     const digits = phone.replace(/\\D/g, '');
     const tel = 'tel:' + (digits.length === 10 ? '+1' + digits : '+' + digits);
     document.getElementById('signature').innerHTML = fill(T.shell, {
+      logo: T.logo,
       photo: fill(T.photo, { src: T.badge, alt: esc(name) }),
       name: esc(name),
       name_gap: title ? '2px' : '10px',
