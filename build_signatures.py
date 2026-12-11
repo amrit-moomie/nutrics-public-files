@@ -35,7 +35,8 @@ ORANGE = "#de6f0c"
 CREAM = "#f1ebde"
 SERIF = "Georgia,'Times New Roman',serif"
 SANS = "'Source Sans Pro','Source Sans 3','Segoe UI',Helvetica,Arial,sans-serif"
-LOGO = RAW + "nutrics_logo_wordmark.png"  # 288x60, shown at 144x30
+LOGO = RAW + "nutrics_logo_wordmark.png"  # wordmark only (no icon), 288x60 canvas, shown at 144x30
+LOGO_FULL = RAW + "nutrics_logo_full.png"   # icon + wordmark, for the setup pages' header
 BADGE = RAW + "nutrics_logomark_badge.png"  # secondary logo in the orange ring, for inboxes without a person
 
 PEOPLE = [
@@ -211,7 +212,7 @@ def page(title, heading, intro, body, script):
 </head>
 <body>
 <main>
-  <img class="brand" src="{LOGO}" alt="Nutrics" width="144" height="30">
+  <img class="brand" src="{LOGO_FULL}" alt="Nutrics" width="144" height="30">
   <h1>{heading}</h1>
   <p class="sub">{intro}</p>
 {body}
