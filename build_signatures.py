@@ -41,6 +41,11 @@ LOGO = RAW + "nutrics_logo_wordmark.png"     # icon + wordmark: the company logo
 LOGO_WORD = RAW + "nutrics_wordmark_only.png"  # wordmark without the icon: hello@ only (badge already shows it)
 LOGO_FULL = RAW + "nutrics_logo_full.png"    # icon + wordmark, for the setup pages' header
 BADGE = RAW + "nutrics_logomark_badge.png"  # secondary logo in the orange ring, for inboxes without a person
+# Social icons: navy circles, 72px canvases shown at 18px, on the website line of every signature.
+INSTAGRAM = "https://www.instagram.com/nutrics.ca"
+FACEBOOK = "https://www.facebook.com/nutrics.ca"
+ICON_IG = RAW + "nutrics_ig.png"
+ICON_FB = RAW + "nutrics_fb.png"
 
 PEOPLE = [
     # slug, name, title, phone, email. Leave phone/email empty to drop the row.
@@ -71,7 +76,9 @@ SHELL = (
     '<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tbody>'
     f'<tr><td style="padding-bottom:{{name_gap}};"><span style="font-family:{SERIF}; font-size:19px; font-weight:400; color:{NAVY}; letter-spacing:0.1px;">{{name}}</span></td></tr>'
     '{title}{phone}{email}'
-    f'<tr><td style="font-size:13px; line-height:1.5;"><a href="https://www.nutrics.ca" style="color:{ORANGE}; text-decoration:none; font-weight:700;">www.nutrics.ca</a></td></tr>'
+    f'<tr><td style="font-size:13px; line-height:1.5;"><a href="https://www.nutrics.ca" style="color:{ORANGE}; text-decoration:none; font-weight:700; vertical-align:middle;">www.nutrics.ca</a>'
+    f'<a href="{INSTAGRAM}" style="text-decoration:none; margin-left:10px;"><img src="{ICON_IG}" alt="Instagram" width="18" height="18" style="display:inline-block; width:18px; height:18px; border:none; vertical-align:middle;"></a>'
+    f'<a href="{FACEBOOK}" style="text-decoration:none; margin-left:6px;"><img src="{ICON_FB}" alt="Facebook" width="18" height="18" style="display:inline-block; width:18px; height:18px; border:none; vertical-align:middle;"></a></td></tr>'
     '</tbody></table></td>'
     '<td valign="middle" style="padding-left:16px;"><img src="{logo}" alt="Nutrics" width="144" height="30" style="display:block; width:144px; height:30px; border:none;"></td>'
     '</tr></tbody></table>'
