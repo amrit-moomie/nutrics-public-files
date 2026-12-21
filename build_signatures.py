@@ -42,8 +42,10 @@ LOGO_WORD = RAW + "nutrics_wordmark_only.png"  # wordmark without the icon: hell
 LOGO_FULL = RAW + "nutrics_logo_full.png"    # icon + wordmark, for the setup pages' header
 BADGE = RAW + "nutrics_logomark_badge.png"  # secondary logo in the orange ring, for inboxes without a person
 # Social icons: navy circles, 72px canvases shown at 18px, on the website line of every signature.
-INSTAGRAM = "https://www.instagram.com/nutrics.ca"
-FACEBOOK = "https://www.facebook.com/nutrics.ca"
+# Links go through short links on our site (nginx in nutrics-website/scripts/deploy.sh), never
+# straight to the profiles: a handle change is then a website deploy, not everyone re-pasting.
+INSTAGRAM = "https://www.nutrics.ca/instagram"
+FACEBOOK = "https://www.nutrics.ca/facebook"
 ICON_IG = RAW + "nutrics_ig.png"
 ICON_FB = RAW + "nutrics_fb.png"
 
