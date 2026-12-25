@@ -9,3 +9,4 @@ jugal_gmail_signature_setup.html
 
 # Gmail signatures saved by push_signatures.py before each change (contain phone numbers)
 signature_backups/
+__pycache__/
