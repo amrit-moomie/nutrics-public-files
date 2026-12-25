@@ -3,7 +3,8 @@
 
     python3 push_signatures.py amrit            # one person (always try yourself first)
     python3 push_signatures.py amrit pooja      # a few people
-    python3 push_signatures.py all              # everyone in PEOPLE
+    python3 push_signatures.py hello sales      # the shared inboxes (their own mailboxes)
+    python3 push_signatures.py all              # everyone in PEOPLE plus hello@ and sales@
     python3 push_signatures.py amrit --dry-run  # show what would change, write nothing
     python3 push_signatures.py --restore amrit  # put back the signature saved before the last push
 
@@ -86,33 +87,38 @@ def send_as_url(mailbox):
     return f"https://gmail.googleapis.com/gmail/v1/users/{q}/settings/sendAs/{q}"
 
 
-def mailbox_of(person):
-    return person.get("mailbox") or f"{person['slug']}@{DOMAIN}"
-
-
-def built_signature(person):
-    return b.signature(person["name"], person["title"], person["phone"], person["email"],
-                       b.RAW + f"{person['slug']}_headshot_brand.png")
+def targets():
+    """slug -> (mailbox, signature HTML), built exactly as build_signatures.py builds the files."""
+    out = {}
+    for p in b.PEOPLE:
+        out[p["slug"]] = (p.get("mailbox") or f"{p['slug']}@{DOMAIN}",
+                          b.signature(p["name"], p["title"], p["phone"], p["email"],
+                                      b.RAW + f"{p['slug']}_headshot_brand.png"))
+    for box in b.SHARED:  # hello@: its own mailbox
+        details = {k: v for k, v in box.items() if k != "slug"}
+        out[box["slug"]] = (box["email"], b.signature(**details, photo=b.BADGE))
+    out["sales"] = (b.SALES["email"], b.signature(**b.SALES, photo=b.BADGE))  # its own mailbox
+    return out
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("who", nargs="+", help="slugs from build_signatures.PEOPLE, or 'all'")
+    ap.add_argument("who", nargs="+", help="people's slugs, hello, sales, or 'all'")
     ap.add_argument("--dry-run", action="store_true", help="back up and compare, but change nothing")
     ap.add_argument("--restore", action="store_true", help="put back each person's latest backup")
     args = ap.parse_args()
 
-    people = {p["slug"]: p for p in b.PEOPLE}
-    slugs = list(people) if args.who == ["all"] else args.who
-    unknown = [s for s in slugs if s not in people]
+    every = targets()
+    slugs = list(every) if args.who == ["all"] else args.who
+    unknown = [s for s in slugs if s not in every]
     if unknown:
-        raise SystemExit(f"Unknown: {', '.join(unknown)}. Choose from: {', '.join(people)} or all")
+        raise SystemExit(f"Unknown: {', '.join(unknown)}. Choose from: {', '.join(every)} or all")
 
     admin = my_token()
     BACKUPS.mkdir(exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     for slug in slugs:
-        person, mailbox = people[slug], mailbox_of(people[slug])
+        mailbox, built = every[slug]
         token = gmail_token(admin, mailbox)
         current = call("GET", send_as_url(mailbox), token).get("signature", "")
 
@@ -123,7 +129,7 @@ def main():
                 continue
             new, what = saved[-1].read_text(), f"restored {saved[-1].name}"
         else:
-            new, what = built_signature(person), "new signature set"
+            new, what = built, "new signature set"
 
         (BACKUPS / f"{slug}-{stamp}{'-before-restore' if args.restore else ''}.html").write_text(current)
         if current == new:
